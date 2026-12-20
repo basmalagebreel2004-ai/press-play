@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Press Play: AR Party Invitation</title>
+<meta name="claude:search" content="Music festival invitation. Press play to start a beat: a big spinning vinyl record sits in the middle of sweeping stage lights, strobe flashes, an equalizer and confetti. Switch between three tracks. A card shows date, time and the venue, the Pyramids in Giza.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#237f3f;--lg:#5fbf6f;--card:#fffffff2;--tx:#1a2a1f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#14231af2;--tx:#eaf6ee;--g:#5fbf6f;color-scheme:dark}}
+:root[data-theme="dark"]{--card:#14231af2;--tx:#eaf6ee;--g:#5fbf6f;color-scheme:dark}
+html,body{height:100%;margin:0;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0d2616;color:var(--tx);touch-action:manipulation}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;background:linear-gradient(160deg,#237f3f,#5fbf6f 60%,#d3eddc)}
+#tint{position:fixed;inset:0;background:#0d2616;opacity:.35;transition:background 1s}
+#disco{z-index:1;position:fixed;left:50%;top:-30%;width:200vmax;height:200vmax;margin-left:-100vmax;background:repeating-conic-gradient(from 0deg,#ffffff00 0 12deg,#fff5 12deg 18deg);mix-blend-mode:screen;opacity:0;animation:spin 14s linear infinite;transition:opacity 1s;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000 0,#0000 55%);mask-image:radial-gradient(circle,#000 0,#0000 55%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.on #disco{z-index:1;opacity:.8}
+#stage{position:fixed;inset:0;overflow:hidden}
+#rec{position:absolute;left:50%;top:50%;width:min(80vw,420px);aspect-ratio:1;margin:calc(min(80vw,420px)/-2 - 8vh) 0 0 calc(min(80vw,420px)/-2);border-radius:50%;background:radial-gradient(circle,#5fbf6f 0 14%,#111 15% 17%,transparent 17%),repeating-radial-gradient(circle,#161616 0 3px,#262626 4px 5px);box-shadow:0 20px 40px #0008;animation:spin 3s linear infinite;animation-play-state:paused;opacity:0;transition:opacity .8s}
+body.on #rec{opacity:1;animation-play-state:running}
+.m{position:absolute;width:44vw;max-width:240px;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 14px #0006);pointer-events:none}
+.n{position:absolute;font-size:34px;color:#fff;text-shadow:0 2px 8px #0008;animation:fl 4s linear forwards;pointer-events:none}
+@keyframes fl{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(-60vh) rotate(40deg);opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none}
+#eq{position:fixed;left:0;right:0;bottom:calc(210px + env(safe-area-inset-bottom,0px));height:70px;display:flex;gap:4px;align-items:flex-end;justify-content:center;padding:0 12px;pointer-events:none}
+#eq i{flex:1;max-width:18px;height:6px;border-radius:5px 5px 0 0;background:linear-gradient(#d3eddc,#5fbf6f)}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0d2616dd;color:#fff;z-index:5;text-align:center;transition:opacity .6s}
+#start button{width:150px;height:150px;border-radius:50%;border:0;background:#5fbf6f;box-shadow:0 0 0 14px #5fbf6f44,0 0 0 30px #5fbf6f22;animation:pl 1.2s ease-in-out infinite;cursor:pointer}
+#start button:after{content:"";display:block;margin:0 0 0 62px;border-left:48px solid #0d2616;border-top:30px solid transparent;border-bottom:30px solid transparent}
+@keyframes pl{50%{transform:scale(1.08)}}
+#start h2{margin:0;font-size:30px;letter-spacing:1px}#start p{margin:0;opacity:.8}
+#card{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-radius:20px;padding:14px 18px;box-shadow:0 10px 30px #0006;max-width:460px;margin:auto;transform:translateY(160%);transition:transform .8s cubic-bezier(.2,1.3,.4,1)}
+body.on #card{transform:none}
+h1{margin:0 0 4px;font-size:21px;color:var(--g)}p.d{margin:2px 0;font-size:14px}
+#top{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:700;font-size:13px;text-shadow:0 2px 8px #000a}
+#next{border:0;border-radius:20px;padding:9px 14px;background:#5fbf6f;color:#0d2616;font-weight:800;cursor:pointer}
+.rp{position:fixed;width:20px;height:20px;margin:-10px;border:3px solid #fff;border-radius:50%;animation:rp .9s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(9);opacity:0}}
+#sky{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#2b1250,#0a0618 70%)}
+.spot{z-index:1;position:fixed;top:-10vh;width:30vw;height:130vh;pointer-events:none;mix-blend-mode:screen;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:sw 3s ease-in-out infinite alternate;opacity:.55}
+.spot.l{left:2vw;background:linear-gradient(#5fbf6f,#0000 85%);transform-origin:50% 0;--a:-25deg}
+.spot.r{right:2vw;background:linear-gradient(#c9e2f0,#0000 85%);transform-origin:50% 0;--a:25deg;animation-direction:alternate-reverse}
+@keyframes sw{from{transform:rotate(calc(var(--a)*-1))}to{transform:rotate(var(--a))}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:overlay;z-index:2}
+#ttl{position:fixed;top:60px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 3px 14px #000a;pointer-events:none;font-weight:900;font-size:clamp(28px,9vw,52px);line-height:1;letter-spacing:1px}
+#ttl small{display:block;font-size:14px;font-weight:700;letter-spacing:3px;margin-top:8px;color:#d3eddc}
+</style></head><body>
+<div id="sky"></div><video id="cam" playsinline muted autoplay></video><div id="tint"></div><div id="disco"></div>
+<div class="spot l"></div><div class="spot r"></div><div id="flash"></div><div id="stage"><div id="rec" ></div></div><canvas id="fx"></canvas><div id="eq"></div>
+<div id="ttl">PRESS PLAY<small>MUSIC FESTIVAL</small></div><div id="top"><span id="tn">Track 1: Warm Up</span><button id="next">Next track ▸▸</button></div>
+<div id="card"><h1>You’re invited to the festival</h1><p class="d"><b>Date:</b> Friday, 8 January 2027</p><p class="d"><b>Time:</b> 6:00 PM – 10:00 PM</p><p class="d"><b>Place:</b> The Pyramids, Giza</p><p class="d">Tap the screen to make waves.</p></div>
+<div id="start"><h2>PRESS PLAY</h2><button id="go" aria-label="Press play"></button><p>Turn your volume up</p></div>
+<script>
+var st=document.getElementById('stage'),fx=document.getElementById('fx'),cx=fx.getContext('2d'),eq=document.getElementById('eq'),W,H,k=0,P=0,step=0,on=false,dancers=[],parts=[],bars=[];
+function rs(){W=fx.width=innerWidth;H=fx.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<18;i++){var b=document.createElement('i');eq.appendChild(b);bars.push(b)}
+var TR=[{n:'Warm Up',bpm:100,root:55,hue:0,tint:'#0d2616'},{n:'Disco Fever',bpm:120,root:62,hue:60,tint:'#2a0d3a'},{n:'Big Finish',bpm:136,root:49,hue:-60,tint:'#0d2a3a'}],ti=0;
+function add(x,y){var r=document.createElement('div');r.className='rp';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);setTimeout(function(){r.remove()},900)}
+function confetti(x,y,n){var c=['#5fbf6f','#237f3f','#d3eddc','#c9e2f0','#d8cfe6'];for(var i=0;i<n;i++)parts.push({x:x,y:y,vx:(Math.random()-.5)*12,vy:-Math.random()*13-3,c:c[i%5],r:Math.random()*6,l:90})}
+function note(x,y){var n=document.createElement('div');n.className='n';n.textContent=['♪','♫','♬'][Math.random()*3|0];n.style.left=x+'px';n.style.top=y+'px';document.body.appendChild(n);setTimeout(function(){n.remove()},4000)}
+/* audio */
+var ac,mg,nb,next=0,sc;
+function startAudio(){ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.55;mg.connect(ac.destination);
+ nb=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);var d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;next=ac.currentTime+.1;step=0;
+ sc=setInterval(sched,25)}
+function env(g,t,a,dc,v){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.001,t+a+dc)}
+function osc(type,f,t,dur,v,f2){var o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);env(g,t,.005,dur,v);o.connect(g);g.connect(mg);o.start(t);o.stop(t+dur+.05)}
+function hat(t,v){var s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;f.type='highpass';f.frequency.value=7000;env(g,t,.002,.05,v);s.connect(f);f.connect(g);g.connect(mg);s.start(t)}
+var SC=[0,3,7,10,12,10,7,3],BASS=[0,0,12,0,7,0,5,0];
+function sched(){var T=TR[ti],sd=60/T.bpm/4;while(next<ac.currentTime+.12){var s=step%16,t=next,r=T.root;
+ if(s%4==0)osc('sine',160,t,.25,1,45);
+ if(s%4==2)hat(t,.25);else if(ti>0&&s%2==1)hat(t,.12);
+ if(s%8==4)hat(t,.5);
+ if(s%2==0)osc('sawtooth',r*Math.pow(2,BASS[(s/2)%8]/12),t,.2,.18);
+ if(s%2==1||ti>1)osc('triangle',r*4*Math.pow(2,SC[(step>>1)%8]/12),t,.18,.12);
+ (function(s0,tt){setTimeout(function(){beat(s0)},Math.max(0,(tt-ac.currentTime)*1000))})(s,t);
+ next+=sd;step++}}
+function beat(s){if(s%4==0){P=1;if(s%8==0&&on){confetti(W/2,H*.4,6)}}else P=Math.max(P,.35);note(Math.random()*W,H*.75)}
+function setTrack(i){ti=i%3;var T=TR[ti];document.getElementById('tn').textContent='Track '+(ti+1)+': '+T.n;document.getElementById('tint').style.background=T.tint;document.getElementById('disco').style.filter='hue-rotate('+T.hue+'deg)';confetti(W/2,H/2,40)}
+document.getElementById('next').addEventListener('pointerdown',function(e){e.stopPropagation();setTrack(ti+1)});
+document.getElementById('go').addEventListener('click',function(){
+ startAudio();if(ac.resume)ac.resume();on=true;document.body.classList.add('on');var s=document.getElementById('start');s.style.opacity=0;setTimeout(function(){s.remove()},700);
+ confetti(W/2,H/2,80);
+ try{navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(m){var c=document.getElementById('cam');c.srcObject=m;c.onplaying=function(){c.style.opacity=1}}).catch(function(){})}catch(e){}});
+document.addEventListener('pointerdown',function(e){if(on&&e.target.id!=='next'&&e.target.closest&&!e.target.closest('#card')){add(e.clientX,e.clientY,.9);confetti(e.clientX,e.clientY,30)}});
+var t0=0;
+function loop(ts){P*=.9;var t=ts/1000;
+  document.getElementById('flash').style.opacity=P*.35;document.getElementById('rec').style.filter='brightness('+(1+.5*P)+')';
+ for(var i=0;i<bars.length;i++){var h=6+(on?(18+Math.abs(Math.sin(t*3+i*.7))*20+P*30*Math.abs(Math.cos(i*.5))):0);bars[i].style.height=h+'px'}
+ cx.clearRect(0,0,W,H);for(var j=parts.length-1;j>=0;j--){var p=parts[j];p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;p.r+=.2;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-4,-2,8,4);cx.restore();if(p.l<0||p.y>H)parts.splice(j,1)}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
